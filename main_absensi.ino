@@ -1,6 +1,7 @@
 #include <ESP8266WiFi.h>
 #include <PubSubClient.h>
 #include <Servo.h>
+#include "secrets.h"  // copy secrets.example.h to secrets.h
 
 // ---------------- PIN ----------------
 #define TRIG D5
@@ -8,9 +9,9 @@
 #define SERVO_PIN D6
 
 // ---------------- WIFI & MQTT ----------------
-const char* ssid = "CALVIN-Student-2G";
-const char* password = "CITStudentsOnly";   
-const char* mqtt_server = "10.252.255.202";
+const char* ssid = WIFI_SSID;
+const char* password = WIFI_PASSWORD;
+const char* mqtt_server = MQTT_SERVER;
 
 WiFiClient espClient;
 PubSubClient client(espClient);
@@ -120,11 +121,11 @@ void loop() {
 // #include <PubSubClient.h>
 
 // // ===== WIFI =====
-// const char* ssid = "CALVIN-Student-2G";
-// const char* password = "CITStudentsOnly";
+// const char* ssid = WIFI_SSID;
+// const char* password = WIFI_PASSWORD;
 
 // // ===== MQTT =====
-// const char* mqtt_server = "10.252.254.106";   // ganti jika perlu
+// const char* mqtt_server = MQTT_SERVER;
 // const int   mqtt_port   = 1883;
 
 // WiFiClient espClient;
